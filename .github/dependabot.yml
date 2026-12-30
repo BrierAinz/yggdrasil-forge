@@ -1,45 +1,55 @@
 version: 2
-
 updates:
-  - package-ecosystem: "pip"
+  - package-ecosystem: "uv"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 1
     groups:
-      python-dependencies:
+      uv-routine:
         applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-
+        patterns: ["*"]
+        update-types: ["major", "minor", "patch"]
+      uv-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # OpenCV 5 changes HoughLinesP output shape used by design_batches.
+      - dependency-name: "opencv-python-headless"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
+      interval: "monthly"
+    open-pull-requests-limit: 1
     groups:
-      frontend-dependencies:
+      npm-routine:
         applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-
+        patterns: ["*"]
+        update-types: ["major", "minor", "patch"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # React Flow 13 exceeds the 850000-byte JavaScript release budget.
+      - dependency-name: "@xyflow/react"
+        update-types: ["version-update:semver-major"]
+      # jsdom 31 breaks Blob uploads with Vitest 5.1.2.
+      - dependency-name: "jsdom"
+        update-types: ["version-update:semver-major"]
+      # react-konva 19 requires upgrading React and React DOM together.
+      - dependency-name: "react-konva"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 1
     groups:
-      actions:
+      github-actions-routine:
         applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
+        patterns: ["*"]
+        update-types: ["major", "minor", "patch"]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]

@@ -30,7 +30,7 @@ dependencies = [
   # cubriria cero sin avisar. Se detecto en la primera corrida de CI.
   # Subir de familia es un cambio deliberado: hay que revisar la
   # introspeccion de rutas y correr la suite entera antes.
-  "fastapi>=0.110,<0.120",
+  "fastapi>=0.110,<0.163",
   "uvicorn[standard]>=0.28",
   "pydantic>=2.5",
   "pydantic-settings>=2.2",

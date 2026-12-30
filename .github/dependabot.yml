@@ -37,6 +37,23 @@ updates:
       # jsdom 31 breaks Blob uploads with Vitest 5.1.2.
       - dependency-name: "jsdom"
         update-types: ["version-update:semver-major"]
+      # Keep React, its renderer and types on 18 until react-konva 19 migrates with them.
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      # Validate Konva 10 with the React 19 canvas migration and its rendering tests.
+      - dependency-name: "konva"
+        update-types: ["version-update:semver-major"]
+      # Upgrade Vite and its React plugin together after validating the new bundler and size budget.
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitejs/plugin-react"
+        update-types: ["version-update:semver-major"]
       # react-konva 19 requires upgrading React and React DOM together.
       - dependency-name: "react-konva"
         update-types: ["version-update:semver-major"]

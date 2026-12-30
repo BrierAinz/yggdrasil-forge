@@ -90,7 +90,7 @@ def test_release_candidate_contains_verified_evidence_without_publication(
     assert all(len(item['sha256']) == 64 for item in migrations['migrations'])
     assert contract == {
         'schema': 'forja-openapi-contract/1',
-        'sha256': '3f00d060b67e288c4dd571e4368100c93838ef95ad6df38d47b36cda69c1bba9',
+        'sha256': '492e603bd2a465b9f43a5560d66550a0f17517148a78b1eebbd3861371d08713',
         'paths': 105,
         'operations': 123,
         'schemas': 78,

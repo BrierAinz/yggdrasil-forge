@@ -50,14 +50,14 @@ $UvExe = Get-Command uv -ErrorAction SilentlyContinue | Select-Object -ExpandPro
 $PythonExe = Get-Command python -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1
 if (-not $SkipBackend) {
     if (-not $UvExe -and -not $PythonExe) {
-        Fail "Instala uv o Python 3.10+ y vuelve a ejecutar el instalador."
+        Fail "Instala uv o Python 3.11+ y vuelve a ejecutar el instalador."
     }
     if ($UvExe) {
         Write-Ok "uv=$UvExe (backend bloqueado por uv.lock)"
     } else {
         $pythonVersion = & $PythonExe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
-        if ([version]$pythonVersion -lt [version]"3.10") {
-            Fail "Python $pythonVersion detectado; se requiere 3.10+."
+        if ([version]$pythonVersion -lt [version]"3.11") {
+            Fail "Python $pythonVersion detectado; se requiere 3.11+."
         }
         Write-Aviso "uv no está disponible; pip instalará rangos, no el lock exacto."
     }

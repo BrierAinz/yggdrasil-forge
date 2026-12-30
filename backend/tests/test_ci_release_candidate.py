@@ -24,14 +24,14 @@ def test_ci_candidate_waits_for_all_gates_and_never_publishes() -> None:
     }
     serialized = str(candidate).lower()
     assert 'scripts/build_release_candidate.py' in serialized
-    assert 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' in serialized
+    assert 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' in serialized
     assert 'gitleaks-redacted' in serialized
     assert '--gitleaks-report ../gitleaks-report.json' in serialized
     assert '--ci-verified' in serialized
-    assert 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' in serialized
+    assert 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' in serialized
     upload_steps = [
         step for step in candidate['steps']
-        if step.get('uses') == 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
+        if step.get('uses') == 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
     ]
     assert upload_steps and upload_steps[0].get('continue-on-error') is True
     assert 'manifest.sha256' in serialized
@@ -62,7 +62,7 @@ def test_ci_secret_scan_is_full_history_pinned_redacted_and_required() -> None:
     assert '--config=/repo/.gitleaks.toml' in serialized
     assert '--log-opts=--all' in serialized
     assert '--redact=100' in serialized
-    assert 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' in serialized
+    assert 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' in serialized
     assert 'secret-scan' in workflow['jobs']['release-candidate']['needs']
 
 

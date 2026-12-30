@@ -32,7 +32,7 @@ describe('App R7 shell', () => {
     expect(screen.getAllByRole('button').filter((button) => button.closest('.command-nav'))).toHaveLength(6);
     expect(screen.getByRole('button', { name: /Demo CPU/ })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Crear Prompt y variaciones/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Crear\s*Prompt y variaciones/ }));
     expect(screen.getByText('NUEVA IMAGEN')).toBeInTheDocument();
     expect(screen.getByText('Describe la escena, elige un estilo y genera la imagen.')).toBeInTheDocument();
     expect(screen.getByText('Formulario Crear')).toBeInTheDocument();

@@ -17,7 +17,7 @@ from app.main import app
 # Schema 18 adds local append-only commercial-release authorization records. The
 # endpoint cannot publish externally and fails closed unless exact current evidence
 # satisfies every release gate.
-EXPECTED_OPENAPI_SHA256 = "3f00d060b67e288c4dd571e4368100c93838ef95ad6df38d47b36cda69c1bba9"
+EXPECTED_OPENAPI_SHA256 = "492e603bd2a465b9f43a5560d66550a0f17517148a78b1eebbd3861371d08713"
 EXPECTED_PATHS = 105
 EXPECTED_OPERATIONS = 123
 EXPECTED_SCHEMAS = 78

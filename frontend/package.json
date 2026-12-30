@@ -14,7 +14,7 @@
     "release:budget:full": "node scripts/check_release_budgets.mjs --require-smoke"
   },
   "dependencies": {
-    "@xyflow/react": "^12.11.6",
+    "@xyflow/react": "^13.1.0",
     "konva": "^9.3.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",

@@ -1,0 +1,64 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs / DB / OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Frontend node modules
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Environment / secrets
+.env
+.env.*
+secrets/
+
+# ComfyUI / models volumen (large binaries)
+models/
+*.safetensors
+*.ckpt
+*.pth
+*.bin
+
+# Docker volumes
+data/
+postgres_data/
+redis_data/
+comfyui_models/
+logs/
+subagent_work/
+exports/
+graphify-out/
+
+# Capturas del smoke visual (npm run smoke:ui)
+frontend/.smoke/
+
+.pytest_tmp/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+/out/
+*.sqlite*

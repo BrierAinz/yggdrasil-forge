@@ -1,0 +1,417 @@
+/* Base — tokens, reset, scrollbar, layout shell, tabs */
+/* Tema oscuro — Yggdrasil Forge */
+
+:root {
+  /* ── La Forja: hierro + fuego ──
+     Rediseño 2026-07-30. Neutrales de hierro/carbón con tinte cálido (no gris
+     frío) y el acento del FUEGO DE FORJA (metal al rojo). Los nombres de los
+     acentos (--cyan/--violet) se conservan para no romper los usos existentes
+     en las 8 hojas, pero ahora valen fuego/brasa; --ember/--forge-gold son los
+     alias semánticos nuevos. */
+  --bg: #0d0b0a;
+  --bg-deep: #070605;
+  --panel: #16130f;
+  --panel-2: #221d17;
+  --text: #f0e9dd; /* pergamino cálido */
+  --muted: #a8a29a; /* ceniza */
+  --border: #2a2119;
+  --ember: #ff6a1a; /* fuego de forja: metal al rojo vivo */
+  --ember-glow: #ff9d4d;
+  --forge-gold: #e8a24a; /* metal caliente */
+  --cyan: var(--ember); /* alias retrocompat: el acento principal */
+  --violet: #c2451a; /* brasa profunda: secundario para el gradiente de fuego */
+  --gold: var(--forge-gold);
+  --error: #d9553f;
+  --ok: #7fae5b;
+  --radius: 6px; /* más afilado, industrial */
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(255, 106, 26, 0.08), 0 10px 32px rgba(0, 0, 0, 0.55);
+  /* Antes "Bifröst" (cyan→violeta). Ahora el resplandor de la fragua:
+     oro caliente → fuego, reutilizable en acentos y animaciones. */
+  --spectrum: linear-gradient(90deg, var(--forge-gold), var(--ember));
+  /* Tipografía: "Ancient meets Digital" — serif para títulos, mono para datos. */
+  --serif: ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --mono: ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  /* Ambiente de la fragua: la brasa arde abajo-izquierda (el fuego de la
+     forja) y un resplandor de metal caliente arriba-derecha, sobre carbón.
+     Fijo, no scrollea. */
+  background-color: var(--bg-deep);
+  background-image:
+    radial-gradient(1100px 620px at 8% 112%, rgba(255, 106, 26, 0.10), transparent 62%),
+    radial-gradient(900px 620px at 100% -8%, rgba(232, 162, 74, 0.06), transparent 58%),
+    radial-gradient(900px 500px at 50% 50%, rgba(20, 14, 10, 0.6), transparent 70%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cyan), var(--violet));
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--cyan), var(--violet));
+  filter: brightness(1.2);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.app-header {
+  text-align: center;
+  padding-bottom: 0.4rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.95rem;
+  letter-spacing: 0.02em;
+  /* El metal al rojo recorre el título: oro→fuego→brasa desplazándose lento. */
+  background: linear-gradient(90deg, var(--forge-gold), var(--ember), var(--violet), var(--forge-gold));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(255, 106, 26, 0.30));
+  animation: spectrum-shift 12s linear infinite;
+}
+
+@keyframes spectrum-shift {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.panel {
+  /* Panel con luz superior tenue (top-lit) para dar volumen. */
+  background:
+    linear-gradient(180deg, rgba(255, 106, 26, 0.03), transparent 120px),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-glow);
+  overflow: auto;
+}
+
+.generation-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.gallery-column {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Contenedor del contenido de cada pestaña: preserva el layout flex de la
+   columna y reproduce un fade-in al cambiar de pestaña (key={activeTab}). */
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 0.75rem;
+  animation: content-enter 0.35s ease both;
+}
+
+@keyframes content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.25rem;
+  /* En pantallas angostas las 7 pestañas no entran: scroll horizontal por
+     swipe en vez de recortarlas. flex:none evita que el contenedor se colapse
+     dentro de la columna flex (overflow-x fuerza overflow-y:auto por spec). */
+  flex: none;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.tabs button:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.tabs button.active {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
+/* ── Accesibilidad: anillo de foco de teclado consistente ── */
+:where(button, a, summary, [role='tab'], input[type='range']):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Respeto a prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Toggle manual "Reducir animaciones" (Ajustes) ──
+   Mismo efecto que prefers-reduced-motion, disparado por el atributo
+   data-reduce-motion en <html> (persistido en localStorage). */
+:root[data-reduce-motion] *,
+:root[data-reduce-motion] *::before,
+:root[data-reduce-motion] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (max-width: 900px) {
+  .app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .generation-column {
+    max-height: none;
+  }
+
+  .workflow-body {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-editor {
+    max-height: 360px;
+  }
+}
+
+/* ── Canvas: dropzone con affordance cuando no hay imagen cargada ── */
+/* Recuadro punteado con color del tema; al arrastrar un archivo encima
+   (.dropzone--dragover) el borde y el icono se resaltan a cyan. */
+/* El contenedor real es .dropzone; el recuadro punteado solo aplica cuando
+   está el placeholder (sin imagen cargada), para no afectar al Stage de Konva. */
+.dropzone:has(.canvas-dropzone-inner) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  padding: 2rem 1.5rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone:has(.canvas-dropzone-inner):hover,
+.dropzone--dragover:has(.canvas-dropzone-inner) {
+  border-color: var(--cyan);
+  background: rgba(255, 106, 26, 0.06);
+}
+
+.canvas-dropzone-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.canvas-dropzone-icon {
+  font-size: 2.5rem;
+  opacity: 0.4;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.canvas-dropzone.dropzone--dragover .canvas-dropzone-icon {
+  opacity: 0.9;
+}
+
+.canvas-dropzone .dropzone-hint {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ── Botón de ayuda (?) y overlay de atajos de teclado ── */
+.app-header {
+  position: relative;
+}
+
+.help-button {
+  position: absolute;
+  top: 0;
+  right: 0.25rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.help-button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.help-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(4, 6, 10, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: lightbox-in 0.18s ease;
+}
+
+.help-modal {
+  width: min(440px, 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 106, 26, 0.05), transparent 90px),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-glow);
+  padding: 1.5rem;
+  animation: lightbox-pop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.help-modal h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  background: var(--spectrum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.help-list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.help-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.help-list li span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.help-list kbd {
+  min-width: 1.6rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  text-align: center;
+}

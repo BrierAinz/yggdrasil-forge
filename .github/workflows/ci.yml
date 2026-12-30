@@ -1,0 +1,298 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Gitleaks (tracked history)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Scan complete tracked history with pinned Gitleaks
+        run: >-
+          docker run --rm
+          --volume "$PWD:/repo"
+          zricethezav/gitleaks:v8.27.2@sha256:ebfeb6fd4f2c37fa371d3731ebfa662fdf80f93cd37d3b4771bb82263edff8d0
+          git /repo
+          --config=/repo/.gitleaks.toml
+          --log-opts=--all
+          --report-format=json
+          --report-path=/repo/gitleaks-report.json
+          --redact=100
+          --no-banner
+          --no-color
+      - name: Upload redacted Gitleaks report
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gitleaks-redacted
+          path: gitleaks-report.json
+          if-no-files-found: error
+
+  backend:
+    name: Backend (Ruff + mypy + pytest, Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # 3.11 conserva el contrato minimo declarado por el proyecto. En 3.12,
+          # NumPy publica stubs con sintaxis PEP 695 y mypy debe analizarlos con
+          # el mismo nivel de lenguaje que el entorno que los instalo.
+          - python-version: '3.11'
+            mypy-version: '3.10'
+          - python-version: '3.12'
+            mypy-version: '3.12'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+      - name: Instalar dependencias
+        working-directory: backend
+        run: uv sync --all-extras
+      - name: Ruff
+        working-directory: backend
+        run: uv run ruff check app tests scripts
+      - name: mypy estricto
+        working-directory: backend
+        run: uv run mypy --python-version ${{ matrix.mypy-version }} app scripts
+      - name: Tests
+        working-directory: backend
+        # Sin ComfyUI: los tests que lo tocan usan mocks. Si alguno intenta
+        # hablar con el de verdad, este job lo va a delatar.
+        env:
+          FORJA_ENFORCE_FULL_COLLECTION: '1'
+        run: uv run python -m pytest -q
+
+  frontend:
+    name: Frontend (tsc + vitest + build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar dependencias
+        working-directory: frontend
+        run: npm ci
+      - name: Tipos
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Tests
+        working-directory: frontend
+        # FORCE_COLOR hace que Rich/Ink emitan ANSI bajo captura y rompe
+        # aserciones por substring. No aplica a vitest hoy, pero el runner
+        # lo exporta y es barato blindarse.
+        env:
+          FORCE_COLOR: '0'
+        run: npm test
+      - name: Build de produccion
+        working-directory: frontend
+        run: npm run build
+      - name: Presupuesto de release
+        working-directory: frontend
+        run: npm run release:budget
+      # Los snapshots de Textual/DOM que fallan solo dicen "assert false":
+      # el diff vive en el reporte, que se pierde con el runner.
+      - name: Subir reporte de snapshots
+        if: failure()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: frontend-reports
+          path: |
+            frontend/snapshot_report.html
+            frontend/__snapshots__
+          if-no-files-found: ignore
+
+  junction-smoke-windows:
+    name: Launcher y doctor mediante junction (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar backend
+        working-directory: backend
+        run: uv sync --all-extras
+      - name: Instalar frontend
+        working-directory: frontend
+        run: npm ci
+      - name: Verificar launcher desde un alias junction
+        shell: pwsh
+        run: |
+          $target = (Resolve-Path .).Path
+          $alias = Join-Path $env:RUNNER_TEMP 'ForjaAlias'
+          New-Item -ItemType Junction -Path $alias -Target $target | Out-Null
+          & (Join-Path $alias 'scripts/forja.ps1') doctor
+      - name: Aceptación R9 (perfiles, persistencia y supervisor)
+        shell: pwsh
+        run: |
+          & '.\scripts\tests\Test-ForjaR9.ps1'
+      - name: Build frontend para R10 en Windows
+        working-directory: frontend
+        run: npm run build
+      - name: QA visual R10 y presupuestos completos
+        shell: pwsh
+        env:
+          # El runner compartido valida readiness y capturas, no latencia de
+          # hardware. El bundle sigue presupuestado aquí y los tiempos se
+          # congelan en la máquina de release (BASELINE_R10).
+          FORJA_SMOKE_READY_TIMEOUT_MS: '30000'
+          FORJA_RELEASE_BUDGET_SKIP_TIMINGS: '1'
+        run: |
+          & '.\scripts\forja.ps1' start -Profile creator
+          try {
+            npm --prefix frontend run smoke:ui
+            if ($LASTEXITCODE -ne 0) { throw 'smoke visual R10 falló' }
+            & '.\scripts\tests\Test-ForjaR10.ps1' -RequireVisual
+          } finally {
+            & '.\scripts\forja.ps1' stop
+          }
+      - name: Subir evidencia visual R10
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r10-visual-windows
+          path: frontend/.smoke
+          if-no-files-found: warn
+
+  container-images:
+    name: Docker creator (build + health + proxy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Construir perfil soportado
+        run: docker compose --profile creator build api frontend
+      - name: Smoke aislado de Compose
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker compose --profile creator down --volumes' EXIT
+          docker compose --profile creator up -d
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:8000/api/v1/health >/dev/null \
+              && curl --fail --silent http://127.0.0.1:5173/ >/dev/null \
+              && curl --fail --silent http://127.0.0.1:5173/api/v1/health >/dev/null; then
+              curl --fail --silent \
+                -H 'Content-Type: application/json' \
+                --data '{"project_id":"docker-smoke","name":"Docker Smoke"}' \
+                http://127.0.0.1:5173/api/v1/atelier/projects >/dev/null
+              curl --fail --silent http://127.0.0.1:5173/api/v1/atelier/projects \
+                | grep --quiet 'docker-smoke'
+              exit 0
+            fi
+            sleep 1
+          done
+          docker compose --profile creator ps
+          docker compose --profile creator logs
+          exit 1
+
+  release-candidate:
+    name: Candidate artifact (no publish/deploy)
+    needs: [secret-scan, backend, frontend, junction-smoke-windows, container-images]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Descargar reporte Gitleaks validado
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: gitleaks-redacted
+          path: .
+      - name: Regenerar reporte Gitleaks si no fue retenido
+        shell: bash
+        run: |
+          if [[ ! -f gitleaks-report.json ]]; then
+            docker run --rm \
+              --volume "$PWD:/repo" \
+              zricethezav/gitleaks:v8.27.2@sha256:ebfeb6fd4f2c37fa371d3731ebfa662fdf80f93cd37d3b4771bb82263edff8d0 \
+              git /repo \
+              --config=/repo/.gitleaks.toml \
+              --log-opts=--all \
+              --report-format=json \
+              --report-path=/repo/gitleaks-report.json \
+              --redact=100 \
+              --no-banner \
+              --no-color
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar backend
+        working-directory: backend
+        run: uv sync --all-extras
+      - name: Instalar y construir frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Capturar presupuesto frontend
+        working-directory: frontend
+        run: node scripts/check_release_budgets.mjs > ../release-budget.json
+      - name: Construir candidato verificable
+        working-directory: backend
+        run: |
+          uv run python scripts/build_release_candidate.py \
+            --project-root .. \
+            --output ../release-candidate \
+            --version "$(cat ../VERSION)" \
+            --commit "$GITHUB_SHA" \
+            --rollback-ref e0ef7a2 \
+            --frontend-budget-report ../release-budget.json \
+            --gitleaks-report ../gitleaks-report.json \
+            --ci-verified
+      - name: Registrar manifiesto del candidato
+        shell: bash
+        run: |
+          {
+            echo "## Forja release candidate"
+            echo
+            echo "\`\`\`text"
+            cat release-candidate/MANIFEST.sha256
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Subir candidato sin publicar
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forja-v1.0.0-candidate-${{ github.sha }}
+          path: release-candidate
+          if-no-files-found: error
+          retention-days: 30

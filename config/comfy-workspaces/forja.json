@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "yggdrasil-forge-local",
+  "name": "Yggdrasil Forge — ComfyUI local",
+  "classification": "private-local-generation",
+  "comfyui_root": "${FORJA_COMFYUI_ROOT}",
+  "workspace_root": "${FORJA_WORKSPACE_ROOT}",
+  "shared_models_root": "${FORJA_SHARED_MODELS_ROOT}",
+  "style_catalog": "${FORJA_STYLE_CATALOG}",
+  "endpoint": "http://127.0.0.1:8188",
+  "launch": {
+    "listen": "127.0.0.1",
+    "port": 8188,
+    "auto_launch_browser": false
+  },
+  "authority": {
+    "service_launch": "explicit",
+    "gpu_generation": "explicit_bounded_run",
+    "model_download": "explicit",
+    "publication": "explicit"
+  }
+}

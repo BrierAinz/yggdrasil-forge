@@ -1,0 +1,17 @@
+{
+  "schema": "forja-release-budgets/1",
+  "version": "1.0.0",
+  "frontend": {
+    "entry_js_bytes": 300000,
+    "largest_lazy_js_bytes": 325000,
+    "total_js_bytes": 850000,
+    "total_css_bytes": 90000,
+    "initial_navigation_ms": 5000,
+    "area_navigation_ms": 3500
+  },
+  "runtime": {
+    "api_memory_mb": 1536,
+    "frontend_memory_mb": 128,
+    "release_workspace_bytes": 2147483648
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.smoke/
+coverage/
+snapshot_report.html
+__snapshots__/
+*.log
+.env*

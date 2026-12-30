@@ -1,0 +1,222 @@
+/* Panel de workflows: editor y save-as */
+
+.workflow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  min-height: 0;
+}
+
+.workflow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.workflow-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 240px;
+}
+
+.workflow-select span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.workflow-select select {
+  min-width: 220px;
+}
+
+.workflow-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.workflow-dirty {
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.workflow-placeholder-hint {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.workflow-body {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 0.75rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.workflow-graph {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.workflow-editor {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow: auto;
+  min-height: 0;
+}
+
+.workflow-editor-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.workflow-editor-subtitle {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.workflow-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.workflow-editor-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.workflow-editor-key {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.workflow-editor-row input[type='text'],
+.workflow-editor-row input[type='number'] {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.55rem;
+}
+
+.workflow-editor-row input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--cyan);
+}
+
+.workflow-editor-readonly {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  display: inline-block;
+  word-break: break-all;
+}
+
+.workflow-editor-readonly.placeholder {
+  color: var(--cyan);
+  font-style: italic;
+  border-color: rgba(255, 106, 26, 0.35);
+  background: rgba(255, 106, 26, 0.08);
+}
+
+.workflow-editor-readonly.connection {
+  color: var(--violet);
+  border-color: rgba(194, 69, 26, 0.35);
+  background: rgba(194, 69, 26, 0.08);
+}
+
+.workflow-saveas {
+  background: var(--panel);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.workflow-saveas label {
+  gap: 0.3rem;
+}
+
+.workflow-saveas small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.workflow-saveas-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+/* ── Controles de React Flow ────────────────────────────────────────────
+ *
+ * `<Controls />` viene de @xyflow/react con su propio estilo claro: sobre el
+ * tema oscuro de la Forja se veían como cuatro cajas BLANCAS en la esquina
+ * del lienzo. No había ninguna regla para react-flow en las hojas, así que
+ * caía al default de la librería. Es el mismo modo de fallo que tuvieron
+ * `.batch-checkbox` y el botón de Ajustes: un elemento sin estilar que
+ * hereda algo ajeno y desentona. Se detectó mirando la captura del smoke.
+ */
+.react-flow__controls {
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.react-flow__controls-button {
+  background: var(--panel-2);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--panel);
+  color: var(--cyan);
+}
+
+/* Los iconos son <svg fill="currentColor"> en la librería, pero algunos
+ * traen el fill hardcodeado: se fuerza para que sigan al color del botón. */
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+/* La marca "React Flow" tambien viene clara y compite con el lienzo. */
+.react-flow__attribution {
+  background: transparent;
+}
+
+.react-flow__attribution a {
+  color: var(--muted);
+  opacity: 0.5;
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "forja-framework-v1-closure/1",
+  "criteria": [
+    {
+      "id": "framework_contracts_frozen",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "backend_matrix_green",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "frontend_matrix_green",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "migration_integrity",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "human_authority_contract",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "archive_to_forja",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "forja_to_apparel",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "review_inbox",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "multiprocess_recovery",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "backup_restore_drill",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "physical_sample_workflow_contract",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "commercial_release_gate_contract",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "security_regression_matrix",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "operational_documentation",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "docker_dynamic_acceptance",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "comfyui_gpu_certification",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "windows_native_visual_acceptance",
+      "status": "NOT_RUN",
+      "required_for_production_stable": false
+    },
+    {
+      "id": "exact_source_local_candidate_evidence",
+      "status": "NOT_RUN",
+      "required_for_production_stable": false
+    },
+    {
+      "id": "genuine_human_decisions",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "production_canaries",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "ten_designs_without_core_changes",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "live_supplier_specification",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "live_physical_sample",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "live_commercial_release",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "full_collection",
+      "status": "NOT_RUN",
+      "required_for_production_stable": true
+    },
+    {
+      "id": "remote_ci_matrix",
+      "status": "NOT_RUN",
+      "required_for_production_stable": false
+    }
+  ],
+  "state": {
+    "production_stable": false,
+    "maintenance_mode": false,
+    "framework_v2_open": false
+  },
+  "framework_v2": {
+    "allowed_triggers": [
+      "multiple_physical_machines",
+      "distributed_workers",
+      "multi_user_organizations",
+      "remote_gpu_farms",
+      "sqlite_capacity_proven_insufficient",
+      "distributed_broker_requirement",
+      "multi_tenant_authority",
+      "cloud_deployment",
+      "provider_fleet",
+      "horizontal_scaling"
+    ],
+    "evidenced_triggers": [],
+    "trigger_proofs": {}
+  }
+}

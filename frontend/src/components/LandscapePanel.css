@@ -1,0 +1,12 @@
+.landscapes { overflow: auto; padding: clamp(14px, 3vw, 36px); }
+
+
+.landscapes form, .landscapes article { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px; border: 1px solid #71869c66; border-radius: 12px; margin: 16px 0; }
+.landscapes label { display: grid; gap: 8px; flex: 1 1 125px; }
+.landscapes input, .landscapes select { width: 100%; min-width: 0; padding: 10px; }
+.landscapes button { padding: 10px 18px; border: none; border-radius: 8px; background: #ffcf86; color: #112036; font-weight: 650; cursor: pointer; }
+.landscapes button:disabled { opacity: .55; }
+.landscapes article { align-items: center; }
+.landscapes article img { width: min(100%, 280px); border-radius: 8px; }
+.landscapes article div { flex: 1 1 180px; }
+.landscapes progress { display: block; width: 100%; margin: 14px 0; accent-color: #62bcb4; }

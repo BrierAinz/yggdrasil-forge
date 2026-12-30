@@ -1,0 +1,9 @@
+{
+  "source": {"class_type":"LoadImage","inputs":{"image":"{{input_image}}"}},
+  "stencil": {"class_type":"LoadImage","inputs":{"image":"{{mask_image}}"}},
+  "mask": {"class_type":"ImageToMask","inputs":{"image":["stencil",0],"channel":"red"}},
+  "vae": {"class_type":"VAELoader","inputs":{}}, "latent": {"class_type":"VAEEncodeForInpaint","inputs":{"pixels":["source",0],"mask":["mask",0],"vae":["vae",0]}},
+  "sample": {"class_type":"KSampler","inputs":{"latent_image":["latent",0]}},
+  "pixels": {"class_type":"VAEDecode","inputs":{"samples":["sample",0]}},
+  "output": {"class_type":"SaveImage","inputs":{"images":["pixels",0]}}
+}

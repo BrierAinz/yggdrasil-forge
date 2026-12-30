@@ -1,0 +1,26 @@
+title = "Forja tracked-history secret scanning policy"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  [[rules.allowlists]]
+description = "Non-secret contract digests, Docker container IDs, and the fixed lease-owner smoke marker"
+regexTarget = "line"
+regexes = [
+  '''^\s*EXPECTED_OPENAPI_SHA256\s*=\s*"[a-f0-9]{64}"\s*$''',
+  '''^\s*"openapi_sha256"\s*:\s*"[a-f0-9]{64}",?\s*$''',
+  '''^\s*"api_before"\s*:\s*"[a-f0-9]{64}",?\s*$''',
+  '''^\s*"api_after"\s*:\s*"[a-f0-9]{64}",?\s*$''',
+  '''^\s*"api"\s*:\s*"[a-f0-9]{64}",?\s*$''',
+  '''^\s*LEASE_TOKEN\s*=\s*"p1c-smoke-owner"\s*$''',
+]
+
+  [[rules.allowlists]]
+description = "Documented OpenAPI digest split across a Markdown label and value"
+regexTarget = "match"
+regexes = [
+  '''OpenAPI:\s*\n\s*`[a-f0-9]{64}`''',
+]

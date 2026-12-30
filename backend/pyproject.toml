@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[project]
+name = "yggdrasil-forge"
+version = "1.0.0"
+description = "Framework local de generación de imágenes: FastAPI + ComfyUI + React."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Yggdrasil Forge" },
+]
+keywords = ["diffusion", "comfyui", "fastapi", "image-generation", "lora"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+]
+
+dependencies = [
+  # Techo a proposito. El codigo esta desarrollado y verificado contra la
+  # familia 0.11x (hoy 0.119.1). Con `>=0.110` a secas, un install limpio
+  # trae 0.139 y el app se comporta distinto: `app.routes` pasa de 57 rutas
+  # a 21 y la mayoria pierde el atributo `.path`, con lo cual
+  # test_route_fuzzing deja de descubrir endpoints y sus ~157 casos de sondeo
+  # DESAPARECEN de la coleccion en vez de fallar — la sonda de seguridad
+  # cubriria cero sin avisar. Se detecto en la primera corrida de CI.
+  # Subir de familia es un cambio deliberado: hay que revisar la
+  # introspeccion de rutas y correr la suite entera antes.
+  "fastapi>=0.110,<0.120",
+  "uvicorn[standard]>=0.28",
+  "pydantic>=2.5",
+  "pydantic-settings>=2.2",
+  "pyyaml>=6.0.1",
+  "httpx>=0.27",
+  "websockets>=12",
+  # psycopg y redis se quitaron: venían del plan original (investigacion/) y
+  # ningún módulo del backend los importa — la persistencia real es JSON bajo
+  # data/ y la cola la maneja ComfyUI. psycopg[binary] arrastra una wheel
+  # binaria pesada para nada. Los servicios siguen en docker-compose detrás
+  # del profile "datastore" por si algún día hacen falta.
+  "python-multipart>=0.0.9",
+  "pillow>=10.0",
+  # El perfil apparel necesita registro semántico y morfología reproducible.
+  # Headless evita arrastrar una segunda GUI: Krita sigue siendo una herramienta
+  # externa y opcional descubierta por capability probe.
+  "numpy>=2.0,<3",
+  "opencv-python-headless>=4.10,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  # La suite usa @pytest.mark.asyncio por todos lados y esto NO estaba
+  # declarado: funcionaba solo porque el venv de esta maquina lo tenia
+  # instalado a mano. Un `uv sync` limpio instalaba todo y despues la suite
+  # no colectaba. Se descubrio al escribir el workflow de CI.
+  "pytest-asyncio>=0.23",
+  "hypothesis>=6.130",
+  "ruff>=0.3",
+  "mypy>=1.8",
+  "types-PyYAML>=6.0.12",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+strict = true

@@ -1,0 +1,131 @@
+/* Botones reutilizables */
+
+.primary-button {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  border: none;
+  border-radius: 8px;
+  color: #0d1117;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  box-shadow: 0 2px 12px rgba(255, 106, 26, 0.25);
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(255, 106, 26, 0.4);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  align-self: flex-start;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.secondary-button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.danger-button {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  border-radius: 8px;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.danger-button:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: var(--error);
+}
+
+.danger-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.danger-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon-button {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.55rem 0.7rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-button:hover {
+  border-color: var(--cyan);
+}
+
+.icon-button:active {
+  transform: scale(0.96);
+}
+
+.cancel-button {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.prioritize-button {
+  padding: 0.3rem 0.5rem;
+  font-size: 0.9rem;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.prioritize-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chip-toggle {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+/* Estado "forjando": el botón primario deshabilitado mientras genera muestra un
+   shimmer del Bifröst para señalar trabajo en curso. */
+.primary-button.is-forging {
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--gold), var(--cyan));
+  background-size: 300% 100%;
+  animation: forging-shimmer 1.5s linear infinite;
+  opacity: 0.9;
+  cursor: progress;
+}
+
+@keyframes forging-shimmer {
+  to {
+    background-position: 300% 0;
+  }
+}

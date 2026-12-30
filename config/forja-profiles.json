@@ -1,0 +1,27 @@
+{
+  "schema": "forja-profiles-v1",
+  "default": "creator",
+  "profiles": {
+    "minimal": {
+      "description": "API local y mantenimiento, sin interfaz ni ComfyUI administrado.",
+      "services": ["api"],
+      "frontend": false,
+      "comfyui": "disabled",
+      "docker_services": ["api"]
+    },
+    "creator": {
+      "description": "API e interfaz; usa ComfyUI externo si está disponible.",
+      "services": ["api", "frontend"],
+      "frontend": true,
+      "comfyui": "optional",
+      "docker_services": ["api", "frontend"]
+    },
+    "full": {
+      "description": "Stack creativo completo con ComfyUI administrado.",
+      "services": ["comfyui", "api", "frontend"],
+      "frontend": true,
+      "comfyui": "required",
+      "docker_services": ["api", "frontend"]
+    }
+  }
+}

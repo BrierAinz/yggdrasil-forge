@@ -1,0 +1,186 @@
+{
+  "schema": "forja.golden-vertical/1",
+  "golden_id": "GOLDEN_VERTICAL_V1",
+  "source": {
+    "system": "StudioArchive",
+    "project_id": "studio",
+    "design_id": "SKY-002",
+    "revision_id": "rev_legacy_sky-002_cf0e5e343a91bf80",
+    "revision_ordinal": 1,
+    "snapshot_sha256": "3e93bc994e3fb202de65c926db0c2d37d47fca06e5c0f4a2faffdc5e8362df18",
+    "forja_import_sha256": "3e93bc994e3fb202de65c926db0c2d37d47fca06e5c0f4a2faffdc5e8362df18",
+    "source_artifact_sha256": "cf0e5e343a91bf80d5a122e0b1693ac9fe8d41da23ce6bb2475b14ea55b3b8cc",
+    "import_attempt_id": 1,
+    "import_idempotency_key": "sky002-archive-import-20260810"
+  },
+  "canonical_ids": {
+    "project": "brp_a7677e3b80fb2476bc4d2f23",
+    "design": "brd_5eb9703d55df8aa18b404802",
+    "revision": "brv_8960a6c5ae811953d257a415",
+    "review_bundle": "brr_788da0a85524005b6dc95074",
+    "technical_verification": "brr_80dc168ffe01a556ed6c2836",
+    "historical_decision": "brr_a9a9979f69c76927ea2c5782"
+  },
+  "records": {
+    "review_bundle_sha256": "6fc888ace0968440c75fccbcaa7f2159656f9718bb42f0d671f8e077c3c6dabf",
+    "technical_verification_id": "technical_verification_b5124e56109bef7093510767dffc0cda",
+    "historical_decision_id": "approval_6fc79cec15276ec333fb1ece9da962d4",
+    "historical_evidence_sha256": "b6a3a1cc31a575a85075a959007019837a021b80394060a1ad2764c7e47a37e9",
+    "historical_authority_scope": "audit_only"
+  },
+  "import_counts": {
+    "artifacts": 16,
+    "lineage_edges": 9,
+    "records": 5,
+    "mappings": 26
+  },
+  "promotion": {
+    "promotion_id": "sky002-promotion-v1",
+    "project_id": "studio",
+    "collection_id": "SKY",
+    "design_id": "SKY-002",
+    "design_version": 1,
+    "spec_sha256": "4be688970c58007b151cfee81385609bd64754095c93e70d6c3e245c6c692781",
+    "apparel_fingerprint": "34263297a9d44df9936eae07298927a02192292ae6400ab538d8885f1588201f",
+    "apparel_spec": {
+      "project_id": "studio",
+      "collection_id": "SKY",
+      "design_id": "SKY-002",
+      "version": 1,
+      "name": "WINTER DAWN",
+      "approved_source_sha256": "cf0e5e343a91bf80d5a122e0b1693ac9fe8d41da23ce6bb2475b14ea55b3b8cc",
+      "canvas": {
+        "width_px": 4500,
+        "height_px": 5400,
+        "dpi": 300,
+        "maximum_dimension_cm": 45.72,
+        "artwork_maximum_cm": 40.0
+      },
+      "colorways": [
+        "dark_garment",
+        "light_garment"
+      ],
+      "print_methods": [
+        "DTF",
+        "DTG",
+        "SCREEN_PRINT"
+      ],
+      "gate_status": {},
+      "release_gates": [
+        "reviewer_art_approved",
+        "reviewer_technical_approved",
+        "commercial_rights",
+        "supplier_specification",
+        "physical_sample"
+      ]
+    }
+  },
+  "execution": {
+    "generation_record_id": "SKY-002-IMAGEGEN-v001",
+    "source_relay_run_id": "relay_0123456789abcdef",
+    "authorization_scope": "scope_m3_sky002_v001",
+    "native_forja_child_run_ids": [],
+    "native_child_runs_status": "not_created_imported_historical_execution",
+    "candidate_ids": [
+      "A1",
+      "A2",
+      "A3"
+    ]
+  },
+  "artifacts": [
+    {
+      "external_id": "144",
+      "candidate_id": "A1",
+      "kind": "candidate_chroma",
+      "sha256": "0f375a236b5c09521915c91e16a41be9708158db139895a8dbab3f8cc33b90c8"
+    },
+    {
+      "external_id": "145",
+      "candidate_id": "A2",
+      "parent_candidate_id": "A1",
+      "kind": "candidate_chroma",
+      "sha256": "1c5ecf8fc951325efbfb128ca4b6e2ba25be563474969a7cdc2c6d3112591fc5"
+    },
+    {
+      "external_id": "146",
+      "candidate_id": "A3",
+      "parent_candidate_id": "A2",
+      "kind": "selected_candidate_chroma",
+      "sha256": "657ebb05d93657a3a233d3c5a28a24d4b8034313ff0ffdd5b4aa356abe98b7b3"
+    },
+    {
+      "external_id": "147",
+      "kind": "highres_rgba",
+      "sha256": "cf0e5e343a91bf80d5a122e0b1693ac9fe8d41da23ce6bb2475b14ea55b3b8cc"
+    },
+    {
+      "external_id": "148",
+      "kind": "highres_manifest",
+      "sha256": "339412655ebf79448e9f7902ac558425cf2b4d91dfbb19c2147e6a7ec9130317"
+    },
+    {
+      "external_id": "149",
+      "kind": "back_print_master",
+      "sha256": "be5665da7e8a2eb08beef4b4ce1e668d4f957798bc0f0747317dcff452bd6120"
+    },
+    {
+      "external_id": "150",
+      "kind": "official_collab_logo_source",
+      "sha256": "4e21ff8b488c80edd273be45dfa1a2e7bf608d526f5aced660d47194b6991f03"
+    },
+    {
+      "external_id": "151",
+      "kind": "front_print_mark",
+      "sha256": "86e7fdc3a39b521e929157c9383f06223b1ab0b7a8fd905bf1105c5946fad182"
+    },
+    {
+      "external_id": "152",
+      "kind": "editable_master_ora",
+      "sha256": "9cae6c7e82b27f148ca4f1688463f3c110e7f1f3df8366e036dd284f6e3f01be"
+    },
+    {
+      "external_id": "153",
+      "kind": "technical_package_record",
+      "sha256": "7b88f3211aa36f4ea18bd80b79d2f0f9662ece91b50170bef0832d6bc5481d3d"
+    },
+    {
+      "external_id": "154",
+      "kind": "qa_summary",
+      "sha256": "4ef60578ee01f814800ca8732dd4e872565485b1b6fd82dd4185e6bf508b09f8"
+    },
+    {
+      "external_id": "155",
+      "kind": "back_mockup",
+      "sha256": "ff2a893b7bbb2c9845d9d8f41bdc94bda6f7e6055aaefb8a9fae8bb9ca8dd376"
+    },
+    {
+      "external_id": "156",
+      "kind": "front_mockup",
+      "sha256": "c20f08ef0c1e51b1c67c0654fba3644409741fb530c5da75f4511b433a22c25e"
+    },
+    {
+      "external_id": "157",
+      "kind": "mockup_record",
+      "sha256": "7a22c71314b4f3fae032c17dc14556ff0b544b7ec1faa84d85dc249c8466f237"
+    },
+    {
+      "external_id": "158",
+      "kind": "generation_manifest",
+      "sha256": "f3b9a6ee8253cdb7943b67eadce58e60edb43624e04953bf6f8028951411a4c6"
+    },
+    {
+      "external_id": "159",
+      "kind": "selection_record",
+      "sha256": "87ae0ecd729e0da1a27c0b8463229cf6248d427f11ab0fd1784177703c3c9cdd"
+    }
+  ],
+  "authority_frontier": {
+    "workflow_state": "Review Inbox",
+    "final_art_approval_status": "pending",
+    "studio_apparel_approval_count": 0,
+    "studio_human_challenge_count": 0,
+    "commercial_release_authorized": false,
+    "supplier_handoff_authorized": false,
+    "physical_sample_status": "pending"
+  }
+}

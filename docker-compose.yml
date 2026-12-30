@@ -1,0 +1,101 @@
+services:
+  api:
+    profiles: ["minimal", "creator", "full"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: forja_api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - FORJA_COMFYUI_URL=http://host.docker.internal:8188
+      - FORJA_MODELS_YAML=/app/data/models.yaml
+      - FORJA_DB_PATH=/app/data/forja.sqlite3
+      - FORJA_ARTIFACTS_DIR=/app/data/artifacts
+      - FORJA_WORKSPACES_DIR=/app/data/workspaces
+      - FORJA_TRUSTED_PROXIES=frontend
+    volumes:
+      - ./data:/app/data:rw
+      - ./comfyui_models:/app/models:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    profiles: ["creator", "full"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: forja_frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # Perfil heredado y experimental. R9 no lo incluye en minimal/creator/full:
+  # esos perfiles usan ComfyUI nativo por host.docker.internal. La imagen no
+  # está fijada ni validada y por eso no forma parte del despliegue reproducible.
+  comfyui:
+    image: ghcr.io/comfyanonymous/comfyui:latest
+    container_name: forja_comfyui
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./comfyui_models:/models:rw
+      - ./data/comfyui_output:/output:rw
+      - ./data/comfyui_input:/input:rw
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    runtime: nvidia
+    restart: unless-stopped
+    profiles: ["gpu-experimental"]
+
+  # Postgres y Redis vienen del PLAN ORIGINAL (investigacion/: "PostgreSQL
+  # plus Redis la persistencia y colas") y se scaffoldearon en la Fase 1, pero
+  # la implementación real nunca los usó: todo persiste en JSON bajo data/
+  # (history.json, styles.json, characters.json, models.yaml) y la cola la
+  # maneja ComfyUI. Ningún módulo del backend los importa.
+  #
+  # Quedan detrás de un profile en vez de borrarse: siguen a un flag de
+  # distancia el día que haga falta una cola real o multiusuario. Arrancarlos
+  # por defecto costaba dos contenedores, dos volúmenes y dos puertos abiertos
+  # en el host (5432 y 6379) con credenciales triviales, a cambio de nada.
+  #
+  #   docker compose --profile datastore up
+  postgres:
+    image: postgres:16
+    container_name: forja_postgres
+    profiles: ["datastore"]
+    environment:
+      - POSTGRES_USER=forja
+      - POSTGRES_PASSWORD=forja
+      - POSTGRES_DB=forja
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: forja_redis
+    profiles: ["datastore"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:

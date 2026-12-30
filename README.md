@@ -18,7 +18,7 @@ Track costs and results in the Spanish React dashboard. [Install the local CPU d
 
 ## Try the CPU demo
 
-Install Python 3.12, uv and Node.js 22 or 24 with npm. Run both commands from the repository root.
+Install Python 3.12, uv and Node.js with npm. Use Node.js 22.13.0 or later in the 22.x series, or 24.x. Earlier 22.x releases can start the demo but don’t meet the frontend test requirements. Run both commands from the repository root.
 
 ```sh
 python forge.py install

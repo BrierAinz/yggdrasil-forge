@@ -18,7 +18,7 @@ En **Crear** comparas resultados y en **Biblioteca** vuelves a encontrarlos. Par
 
 ## Prueba la recuperación
 
-Necesitas Python 3.12, uv y Node.js 22 o 24 con npm. Desde la raíz del proyecto ejecuta estas dos órdenes.
+Necesitas Python 3.12, uv y Node.js con npm. Usa la versión 22.13.0 o posterior de la serie 22.x, o la serie 24.x. Las versiones anteriores de la serie 22 pueden arrancar la demo, pero no cumplen los requisitos de las pruebas del frontend. Desde la raíz del proyecto ejecuta estas dos órdenes.
 
 ```sh
 python forge.py install

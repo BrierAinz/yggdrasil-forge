@@ -48,7 +48,7 @@ dependencies = [
   # Headless evita arrastrar una segunda GUI: Krita sigue siendo una herramienta
   # externa y opcional descubierta por capability probe.
   "numpy>=2.0,<3",
-  "opencv-python-headless>=4.10,<5",
+  "opencv-python-headless>=4.10,<6",
 ]
 
 [project.optional-dependencies]

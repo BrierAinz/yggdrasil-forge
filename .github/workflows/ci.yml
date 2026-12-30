@@ -37,7 +37,7 @@ jobs:
       - name: Upload redacted Gitleaks report
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: gitleaks-redacted
           path: gitleaks-report.json
@@ -116,7 +116,7 @@ jobs:
       - name: Subir reporte de snapshots
         if: failure()
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: frontend-reports
           path: |
@@ -178,7 +178,7 @@ jobs:
           }
       - name: Subir evidencia visual R10
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: r10-visual-windows
           path: frontend/.smoke
@@ -290,7 +290,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Subir candidato sin publicar
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: forja-v1.0.0-candidate-${{ github.sha }}
           path: release-candidate

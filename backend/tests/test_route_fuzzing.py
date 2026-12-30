@@ -16,6 +16,7 @@ from __future__ import annotations
 import sys
 
 import pytest
+from fastapi.routing import iter_route_contexts
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -40,11 +41,11 @@ HOSTILES = [
 
 def _rutas_con_parametros() -> list[tuple[str, str]]:
     salida: list[tuple[str, str]] = []
-    for route in app.routes:
-        path = getattr(route, 'path', '')
+    for route in iter_route_contexts(app.routes):
+        path = route.path or ''
         if '{' not in path:
             continue
-        for metodo in (getattr(route, 'methods', set()) or set()):
+        for metodo in (route.methods or set()):
             # Solo métodos sin cuerpo: POST/PUT necesitan payloads válidos que
             # no se pueden inventar de forma genérica.
             if metodo in ('GET', 'DELETE'):
@@ -75,7 +76,7 @@ def test_hay_rutas_para_sondear():
         'rutas_con_parametros': len(RUTAS),
         'rutas_totales_en_app': len(app.routes),
         'archivo_de_app_main': getattr(sys.modules.get('app.main'), '__file__', '?'),
-        'muestra_de_paths': [getattr(r, 'path', '?') for r in app.routes][:15],
+        'muestra_de_paths': [getattr(r, 'path', '?') for r in iter_route_contexts(app.routes)][:15],
     }
     assert len(RUTAS) >= 10, diagnostico
 
@@ -105,12 +106,12 @@ def _rutas_con_query() -> list[tuple[str, str, str]]:
     introspección para cubrir solo lo que exista hoy, igual que ``RUTAS``.
     """
     salida: list[tuple[str, str, str]] = []
-    for route in app.routes:
-        path = getattr(route, 'path', '')
+    for route in iter_route_contexts(app.routes):
+        path = route.path or ''
         dependant = getattr(route, 'dependant', None)
         if dependant is None:
             continue
-        if 'GET' not in (getattr(route, 'methods', set()) or set()):
+        if 'GET' not in (route.methods or set()):
             continue
         for field in dependant.query_params:
             salida.append(('GET', path, field.name))
